@@ -29,6 +29,14 @@ npm run build
 npm run lint
 ```
 
+## Vercel deployment
+
+1. Push the existing repository to GitHub, then import that repository in Vercel. Use the repository root as the project root and the Vite preset. The build command is `npm run build`; the output directory is `dist`.
+2. In Vercel **Project Settings → Environment Variables**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for Production and any Preview environments that need backend access. Use the existing Supabase project URL and publishable/anon key. Do not add a service-role or secret key, and do not commit `.env.local`.
+3. Deploy the project. The [`vercel.json`](./vercel.json) rewrite sends client-side routes to `index.html`, so refreshing product, order, and admin URLs continues to load the React app.
+4. In Vercel **Project Settings → Domains**, add `shopease.vercel.app` if it is available for your Vercel account. Vercel will show whether the name is available and any required DNS setup.
+5. In Supabase **Authentication → URL Configuration**, set the production site URL and add the Vercel production URL to the allowed redirect URLs. Keep the local development URLs if still needed.
+
 ## Supabase setup
 
 1. Create a Supabase project and copy its Project URL and publishable key from **Project Settings → API**.
